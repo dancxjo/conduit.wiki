@@ -1,15 +1,6 @@
+# Lines, networking and replanning
+
 Conduit does not make networking disappear. It keeps network mechanism out of portable meaning until realization actually needs it.
-
-## Networking is not erased; it is put at the right altitude
-
-“Location transparency” becomes dangerous when it turns failures, latency, authority, and transport limits into invisible surprises.
-
-Conduit therefore does not promise that remote work behaves exactly like local work. It promises a cleaner distinction:
-
-- the **cord** belongs to authored semantic composition;
-- the **line** belongs to the exact realization chosen to carry that cord.
-
-The semantic graph can stay stable while planning tells the truth about where carriage crosses a machine boundary.
 
 ## Cord versus line
 
@@ -22,14 +13,14 @@ cord = meaning/composition
 line = realized carriage
 ```
 
-A plot can therefore be written without naming WebSocket, USB, Bluetooth, WebRTC, a relay, or a local socket.
+A form can therefore be written without naming WebSocket, USB, Bluetooth, WebRTC, a relay, or a local socket.
 
 ## A network operation can still be semantic when networking is the point
 
 Current tree:
 
 ```conduit
-plot network-resolution (
+form network-resolution (
     connection: NetworkConnectionState >>
     dns: DnsResult >>
 ) {
@@ -45,9 +36,9 @@ plot network-resolution (
 }
 ```
 
-Here connection and DNS meaning are themselves the subject of the plot.
+Here connection and DNS meaning are themselves the subject of the form.
 
-That is different from a portable button/indicator plot whose cord merely happens to cross a network during realization.
+That is different from a portable button/indicator form whose cord merely happens to cross a network during realization.
 
 ## Remote carriage does not grant membership
 
@@ -130,7 +121,7 @@ Provider URLs, HTTP framing, credentials, and model vendor identity remain below
 Current tree:
 
 ```conduit
-plot bounded-record-send (
+form bounded-record-send (
     maximum-items: Count = 4
     maximum-frame-bytes: Count = 4096
     frame: FramedTypedRecord >> queued: FramedTypedRecord
