@@ -78,6 +78,8 @@ form clock-demo {
 }
 ```
 
+![The clock demo form as connected gears](assets/sample-diagrams/clock-demo.svg)
+
 Structural drain means quiescence. Later admitted input may resume the same play.
 
 A trailing full stop makes structural drain a completion witness:
@@ -90,6 +92,8 @@ form finite-example (
     input >> text/upper >> output
 }.
 ```
+
+![The finite example form as connected gears](assets/sample-diagrams/finite-example.svg)
 
 The `.` is not an executable "stop now" statement. It changes the meaning of the form boundary.
 
@@ -297,12 +301,14 @@ with masks/native-graphical as graphical
 with masks/spoken as spoken
 
 body roseau {
-    wear graphical else spoken
+    wear graphical, spoken
     want graphical over spoken
 }
 ```
 
-The fallback is admitted into the plan. Without authored `else`, loss requires ordinary replacement planning instead of a secret runtime fallback.
+The comma list is unordered eligibility. The optional `want` line alone carries
+preference. Same-plan recovery can select only an eligible route already sealed
+by that immutable plan; a newly available route requires ordinary replacement planning.
 
 ## What Conduitese deliberately does not have
 
